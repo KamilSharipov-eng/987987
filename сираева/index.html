@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Киномакс — динамический дизайн</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+    <div class="header">
+        <div class="logo-row">
+            <div class="logo">КИНОМАКС</div>
+            <button class="personal-btn" id="personalBtn">ЛИЧНЫЙ КАБИНЕТ</button>
+        </div>
+        <div class="tabs-container">
+            <div class="tabs-scroll">
+                <button class="tab-btn active" data-tab="scheduleNow">📅 СЕАНСЫ</button>
+                <button class="tab-btn" data-tab="offersLoyalty">🎁 ПРЕДЛОЖЕНИЯ И КАРТЫ</button>
+                <button class="tab-btn" data-tab="soon">СКОРО</button>
+                <button class="tab-btn" data-tab="media">КИНОТЕАТРЫ | КОНЦЕРТЫ | НОВОСТИ</button>
+                <button class="tab-btn" data-tab="action">АКЦИИ</button>
+                <button class="tab-btn" data-tab="vip">VIP ЗАЛЫ</button>
+                <button class="tab-btn" data-tab="cafe">КАФЕ & БАР</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="fon">
+        <img id="dynamicBgImage" src="./img/Screenshot_20260323_102131 1.png" alt="Киномакс фон" onerror="this.src='./img/online-shopping-bonuses-online-store-phone-vector-illustration_647843-324.avif'">
+    </div>
+
+    <!-- РАЗДЕЛЫ -->
+    <div class="content-section active-section" id="scheduleNowTab">
+        <div id="moviesScheduleContainer"></div>
+        <div class="info-banner">
+            <span>🎟 Все сеансы актуальны на сегодня. Выберите время и покупайте билеты онлайн!</span>
+        </div>
+    </div>
+
+    <div class="content-section" id="offersLoyaltyTab">
+        <div class="offers-loyalty-grid">
+            <div class="gold-card">
+                <h3 class="gold-title">⭐ Мультикарта — Программа лояльности</h3>
+                <p>Накопительная система для настоящих кинолюбителей. Чем чаще вы с нами, тем больше бонусов!</p>
+                <div class="loyalty-bonus">
+                    <div class="bonus-row">
+                        <span>🔥 До <strong class="bonus-value">15%</strong> кешбэка баллами</span>
+                        <span>🎁 Приветственные <strong class="bonus-value">500 бонусов</strong></span>
+                        <span>🎂 +25% бонусов в день рождения</span>
+                    </div>
+                    <div class="double-offer">
+                        <div class="offer-item" id="bonusRuleBtn">
+                            <div class="offer-title">💰 Как копить?</div>
+                            <small>1 билет = от 5% бонусами, до 15% по Мультикарте</small>
+                        </div>
+                        <div class="offer-item" id="spendBonusBtn">
+                            <div class="offer-title">🎫 Как тратить?</div>
+                            <small>Оплата до 90% билетов и 50% в баре баллами</small>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-gold" id="getLoyaltyCardBtn">ОФОРМИТЬ МУЛЬТИКАРТУ БЕСПЛАТНО</button>
+            </div>
+
+            <div class="gold-card">
+                <h3>🎁 Подарочный сертификат</h3>
+                <p>Дарите эмоции на любой вкус: от 500 до 5000 ₽. Сертификат действует на билеты и меню бара.</p>
+                <button class="btn-gold" id="certificateBtn">ВЫБРАТЬ НОМИНАЛ</button>
+                <hr class="divider">
+                <div class="child-ticket">
+                    <div><span class="emoji-large">👶</span> Детский билет <span class="discount">50% скидка</span></div>
+                    <button class="btn-gold small" id="childTicketBtn">КУПИТЬ</button>
+                </div>
+            </div>
+
+            <div class="double-offer">
+                <div class="offer-item" id="familyOffer">
+                    <div class="offer-title">👪 Семейный сеанс</div>
+                    <div>2 взрослых + 2 детских билета = скидка 30%</div>
+                    <div class="small-text">*акция действует ежедневно до 18:00</div>
+                </div>
+                <div class="offer-item" id="multicardMoreBtn">
+                    <div class="offer-title">💳 Мультикарта Premium</div>
+                    <div>Накопление до 20% баллами в выходные дни</div>
+                    <div class="small-text">Подробности в приложении</div>
+                </div>
+            </div>
+
+            <div class="gold-card dark">
+                <h4>✨ Бонусы за регистрацию в личном кабинете</h4>
+                <p>Заполните профиль и получите 500 бонусов сразу + повышенный кешбэк 10% на первый месяц.</p>
+                <div><span class="client-tag" id="regBonusTag">Перейти в кабинет</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section" id="soonTab">
+        <div id="soonGrid"></div>
+    </div>
+
+    <div class="content-section" id="mediaTab">
+        <div id="unifiedContainer"></div>
+    </div>
+
+    <div class="content-section" id="actionTab">
+        <div id="actionsGrid"></div>
+    </div>
+
+    <div class="content-section" id="vipTab">
+        <div class="gold-card">
+            <h3>✨ VIP залы</h3>
+            <button class="btn-gold" id="vipBtnBook">Забронировать VIP</button>
+            <div class="vip-options">
+                <div class="offer-item"><strong>Премиум</strong><br>1500₽ кресло-реклайнер</div>
+                <div class="offer-item"><strong>Люкс</strong><br>2500₽ фуршет+бар</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section" id="cafeTab">
+        <div id="cafeMenuContainer"></div>
+    </div>
+
+    <div class="content-section" id="profileTab">
+        <div class="profile-wrapper" id="profileRoot"></div>
+    </div>
+
+    <div class="footer-contacts">
+        <div class="footer-content">
+            <div>
+                <h4 style="color:#ffcd7e;">Контакты</h4>
+                <p>8-800-555-35-35</p>
+                <p>support@kinomax.ru</p>
+            </div>
+            <div>
+                <h4>Соцсети</h4>
+                <div class="client-tag" data-social="VK">VK</div>
+                <div class="client-tag" data-social="TG">Telegram</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="nominalModal" class="modal">
+        <div class="modal-content">
+            <h3>Номинал сертификата</h3>
+            <div class="nominal-buttons">
+                <button class="time-slot" data-nom="500">500₽</button>
+                <button class="time-slot" data-nom="1000">1000₽</button>
+                <button class="time-slot" data-nom="2000">2000₽</button>
+            </div>
+            <button id="closeNominalModal" class="btn-gold">Отмена</button>
+        </div>
+    </div>
+
+    <div id="simpleModal" class="modal">
+        <div class="modal-content">
+            <p id="modalMessage"></p>
+            <button id="closeModalBtn" class="btn-gold">Хорошо</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
